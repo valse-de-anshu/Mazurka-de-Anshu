@@ -35,8 +35,10 @@ export function MediaLightbox({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const sheetRef = useRef<HTMLDivElement | null>(null);
   const touchStartYRef = useRef<number | null>(null);
+  const touchStartXRef = useRef<number>(0);
   const touchStartTimeRef = useRef<number>(0);
   const dragYRef = useRef<number>(0);
+  const isDragEngagedRef = useRef<boolean>(false);
   const closeTimerRef = useRef<number | null>(null);
 
   const closeWithAnimation = useCallback(() => {
@@ -118,13 +120,25 @@ export function MediaLightbox({
     const sheet = sheetRef.current;
     if (!sheet || !tile) return;
 
-    const isAtScrollTop = (target: EventTarget | null) => {
-      let node = target as HTMLElement | null;
+    const canStartDrag = (e: TouchEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return false;
+      // Never hijack taps on buttons, links, sliders, or horizontal tab scrollers
+      if (target.closest('button, a, input, [role="slider"], .no-scrollbar')) {
+        return false;
+      }
+      const sheetRect = sheet.getBoundingClientRect();
+      const touchY = e.touches[0].clientY;
+      const inTopHandleZone = touchY - sheetRect.top <= 76;
+      if (inTopHandleZone) return true;
+
+      // Outside top handle zone: only drag if NOT inside a scrollable region
+      let node: HTMLElement | null = target;
       while (node && node !== sheet) {
         const style = window.getComputedStyle(node);
         if (
           (style.overflowY === 'auto' || style.overflowY === 'scroll') &&
-          node.scrollTop > 2
+          node.scrollHeight > node.clientHeight + 2
         ) {
           return false;
         }
@@ -134,39 +148,58 @@ export function MediaLightbox({
     };
 
     const onTouchStart = (e: TouchEvent) => {
-      if (e.touches.length !== 1 || !isAtScrollTop(e.target)) {
+      if (e.touches.length !== 1 || !canStartDrag(e)) {
         touchStartYRef.current = null;
+        isDragEngagedRef.current = false;
         return;
       }
       touchStartYRef.current = e.touches[0].clientY;
+      touchStartXRef.current = e.touches[0].clientX;
       touchStartTimeRef.current = performance.now();
       dragYRef.current = 0;
-      setIsDragging(true);
+      isDragEngagedRef.current = false;
     };
 
     const onTouchMove = (e: TouchEvent) => {
       if (touchStartYRef.current === null || e.touches.length !== 1) return;
-      const delta = e.touches[0].clientY - touchStartYRef.current;
-      if (delta > 6) {
+      const deltaY = e.touches[0].clientY - touchStartYRef.current;
+      const deltaX = Math.abs(e.touches[0].clientX - touchStartXRef.current);
+
+      if (!isDragEngagedRef.current) {
+        // Cancel if user is swiping horizontally or upward
+        if (deltaX > 10 || deltaY < -8) {
+          touchStartYRef.current = null;
+          return;
+        }
+        // Require a clear 14px downward pull before engaging sheet drag
+        if (deltaY > 14) {
+          isDragEngagedRef.current = true;
+          setIsDragging(true);
+        } else {
+          return;
+        }
+      }
+
+      if (deltaY > 0) {
         e.preventDefault();
-        dragYRef.current = delta;
-        setDragY(delta);
-      } else if (delta < -6 && dragYRef.current === 0) {
-        // User is scrolling up into content; hand gesture back to native scroll
-        touchStartYRef.current = null;
-        setIsDragging(false);
+        dragYRef.current = deltaY;
+        setDragY(deltaY);
       }
     };
 
     const onTouchEnd = () => {
       if (touchStartYRef.current === null) return;
+      const wasEngaged = isDragEngagedRef.current;
       const finalDrag = dragYRef.current;
       const elapsed = Math.max(1, performance.now() - touchStartTimeRef.current);
       const velocity = finalDrag / elapsed;
       touchStartYRef.current = null;
+      isDragEngagedRef.current = false;
       setIsDragging(false);
 
-      if (finalDrag > 55 || (finalDrag > 18 && velocity > 0.32)) {
+      if (!wasEngaged) return;
+
+      if (finalDrag > 65 || (finalDrag > 24 && velocity > 0.38)) {
         closeWithAnimation();
       } else {
         dragYRef.current = 0;
