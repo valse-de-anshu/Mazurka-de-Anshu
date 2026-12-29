@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import velvetBackdrop from './assets/images/withered_velvet_backdrop_1798470282691.jpg';
 import {
   BENTO_TILES,
   FILTER_OPTIONS,
@@ -113,7 +114,7 @@ export default function App() {
         className="backdrop-stage pointer-events-none fixed inset-0 -z-20 overflow-hidden bg-[#1A1013]"
       >
         <img
-          src={`${import.meta.env.BASE_URL}src/assets/images/withered_velvet_backdrop_1798470282691.jpg`}
+          src={velvetBackdrop}
           alt=""
           decoding="async"
           className="h-full w-full object-cover opacity-90"
