@@ -54,19 +54,19 @@ export function ProfileSidebar({ profile }: ProfileSidebarProps) {
             <h1 className="font-elsie text-balance text-[clamp(2.05rem,4.6vw,3.6rem)] font-normal leading-[1.02] tracking-tight text-[var(--color-cream)]">
               {profile.name}
             </h1>
-            <p className="font-mono-meta text-[12.5px] text-[var(--color-ashes)] sm:text-[13px]">
+            <p className="font-heroeau text-[12.5px] text-[var(--color-ashes)] sm:text-[13px]">
               {profile.handle}
             </p>
           </div>
         </div>
 
         {/* Editorial epigraph bio quote */}
-        <blockquote className="font-quote mt-3.5 max-w-[36ch] border-l border-[var(--color-amber)]/38 pl-3.5 text-[16.5px] font-normal italic leading-[1.48] text-[#F1E8DD]/92 sm:mt-4 sm:text-[17.5px] lg:max-w-[29ch] lg:text-[18.5px] lg:leading-[1.52]">
+        <blockquote className="font-heroeau mt-3.5 max-w-[36ch] border-l border-[var(--color-amber)]/38 pl-3.5 text-[16.5px] font-normal italic leading-[1.48] text-[#F1E8DD]/92 sm:mt-4 sm:text-[17.5px] lg:max-w-[29ch] lg:text-[18.5px] lg:leading-[1.52]">
           {profile.bio}
         </blockquote>
 
         {/* Quiet unboxed metadata */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[var(--color-ashes)]/80 sm:mt-3 sm:text-[13px] lg:mt-4">
+        <div className="font-heroeau mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[var(--color-ashes)]/80 sm:mt-3 sm:text-[13px] lg:mt-4">
           {profile.disciplines.map((item, idx) => (
             <span key={item} className="inline-flex items-center gap-2">
               {idx > 0 && <span aria-hidden="true">·</span>}

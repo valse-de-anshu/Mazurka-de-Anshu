@@ -105,6 +105,10 @@
   letter-spacing: 0.025em;
 }
 
+.font-heroeau {
+  font-family: "Heroeau Elegant", Georgia, serif;
+}
+
 .font-display {
   font-family: var(--font-vixa);
 }
