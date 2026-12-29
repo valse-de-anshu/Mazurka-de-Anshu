@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Simple dried leaf doodle -->
+  <path d="M18 47.5C21.5 33 29.8 20.5 46.5 14.5C45.8 30.5 37.5 42.2 18 47.5Z" stroke="#f8f1e7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Stem + central vein -->
+  <path d="M14 52.5C21 44 31.5 31.5 43.2 18.8" stroke="#c78b5e" stroke-width="2.2" stroke-linecap="round" />
+  <!-- One small side vein -->
+  <path d="M30.5 32.5C34.2 33.2 37.2 34.4 39.5 35.8" stroke="#f8f1e7" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.7" />
+</svg>
