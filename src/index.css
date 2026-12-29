@@ -69,6 +69,16 @@
   letter-spacing: 0.025em;
 }
 
+.font-elsie {
+  font-family: "Elsie", Georgia, serif;
+  letter-spacing: 0.005em;
+}
+
+.font-italiana {
+  font-family: "Italiana", Georgia, serif;
+  letter-spacing: 0.025em;
+}
+
 .font-display {
   font-family: var(--font-vixa);
 }

@@ -177,7 +177,7 @@ export function MediaLightbox({
                   </p>
                   <h2
                     id="lightbox-title"
-                    className="font-vixa mt-0.5 text-[1.68rem] font-normal leading-[1.06] tracking-tight text-[var(--color-cream)] sm:mt-1 sm:text-[1.95rem]"
+                    className="font-elsie mt-0.5 text-[1.68rem] font-normal leading-[1.06] tracking-tight text-[var(--color-cream)] sm:mt-1 sm:text-[1.95rem]"
                   >
                     {tile.title}
                   </h2>
@@ -276,7 +276,7 @@ export function MediaLightbox({
                   <p className="font-mono-meta text-[9.5px] uppercase tracking-[0.15em] text-[#E5C6AE] sm:text-[10px]">
                     {activeEntry.index} · {activeEntry.meta ?? 'Reverend Insanity'}
                   </p>
-                  <h3 className="font-vixa text-[clamp(1.6rem,2.8vw,2.3rem)] font-normal leading-[1.08] tracking-tight text-[var(--color-cream)]">
+                  <h3 className="font-elsie text-[clamp(1.6rem,2.8vw,2.3rem)] font-normal leading-[1.08] tracking-tight text-[var(--color-cream)]">
                     {activeEntry.label}
                   </h3>
                 </div>
@@ -427,7 +427,7 @@ export function MediaLightbox({
                 )}
                 <h2
                   id="lightbox-title"
-                  className="font-vixa text-[clamp(1.7rem,3vw,2.4rem)] font-normal leading-[1.06] tracking-tight text-[var(--color-cream)]"
+                  className="font-elsie text-[clamp(1.7rem,3vw,2.4rem)] font-normal leading-[1.06] tracking-tight text-[var(--color-cream)]"
                 >
                   {tile.title}
                 </h2>

@@ -23,7 +23,7 @@ export function ProfileSidebar({ profile }: ProfileSidebarProps) {
             <div className="glass-smoke overflow-hidden rounded-[20px] p-1 transition-[border-color,box-shadow] duration-300 ease-out group-hover/pfp:border-[var(--color-amber)]/45 group-hover/pfp:shadow-[0_14px_30px_-14px_rgba(199,139,94,0.45)] sm:rounded-[22px] sm:p-1.5 lg:rounded-[26px] lg:p-2">
               <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-[var(--color-wine-deep)] sm:rounded-[17px] lg:rounded-[19px]">
                 {imgFailed ? (
-                  <div className="flex h-full w-full items-center justify-center font-vixa text-3xl text-[var(--color-cream)] lg:text-4xl">
+                  <div className="flex h-full w-full items-center justify-center font-elsie text-3xl text-[var(--color-cream)] lg:text-4xl">
                     {profile.name.slice(0, 1)}
                   </div>
                 ) : (
@@ -51,7 +51,7 @@ export function ProfileSidebar({ profile }: ProfileSidebarProps) {
 
           {/* Display identity */}
           <div className="space-y-0.5 sm:space-y-1 lg:space-y-1.5">
-            <h1 className="font-vixa text-balance text-[clamp(2.05rem,4.6vw,3.6rem)] font-normal leading-[1.02] tracking-tight text-[var(--color-cream)]">
+            <h1 className="font-elsie text-balance text-[clamp(2.05rem,4.6vw,3.6rem)] font-normal leading-[1.02] tracking-tight text-[var(--color-cream)]">
               {profile.name}
             </h1>
             <p className="font-mono-meta text-[12.5px] text-[var(--color-ashes)] sm:text-[13px]">

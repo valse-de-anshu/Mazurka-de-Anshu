@@ -261,7 +261,7 @@ const TileCard = memo(function TileCard({
           <span className="font-mono-meta text-[10px] uppercase tracking-[0.28em] text-[#E5C6AE]/90">
             Manga &amp; Manhua Recaps
           </span>
-          <span className="font-vixa text-[clamp(2rem,3.4vw,2.75rem)] leading-none tracking-[0.04em] text-[var(--color-cream)] drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)]">
+          <span className="font-elsie text-[clamp(2rem,3.4vw,2.75rem)] leading-none tracking-[0.04em] text-[var(--color-cream)] drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)]">
             WITHERED PANEL
           </span>
           <span className="h-px w-20 bg-gradient-to-r from-transparent via-[var(--color-amber)]/80 to-transparent" />
@@ -381,7 +381,7 @@ const TileCard = memo(function TileCard({
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F5D2CE]/22 bg-[var(--color-cream)]/14 text-[var(--color-cream)] transition-transform duration-200 group-hover:scale-105">
               <DiscordMark className="h-5 w-5" />
             </span>
-            <h2 className="font-venice text-[1.85rem] font-normal leading-tight text-[var(--color-cream)]">
+            <h2 className="font-italiana text-[1.85rem] font-normal leading-tight text-[var(--color-cream)]">
               {tile.title}
             </h2>
           </div>
@@ -795,7 +795,7 @@ const TileCard = memo(function TileCard({
             className="h-2 w-2 shrink-0 rounded-full bg-[#6C1D2B] shadow-inner sm:h-2.5 sm:w-2.5"
           />
         </div>
-        <p className="font-venice text-[1.02rem] font-normal leading-[1.34] text-[#1D1214] sm:text-[1.18rem] sm:leading-[1.28]">
+        <p className="font-italiana text-[1.02rem] font-normal leading-[1.34] text-[#1D1214] sm:text-[1.18rem] sm:leading-[1.28]">
           “{tile.subtitle}”
         </p>
       </button>
@@ -845,7 +845,7 @@ const TileCard = memo(function TileCard({
         </div>
 
         <div className="space-y-0.5">
-          <h2 className="font-venice text-[1.48rem] font-normal leading-tight text-[var(--color-cream)]">
+          <h2 className="font-italiana text-[1.48rem] font-normal leading-tight text-[var(--color-cream)]">
             {tile.title}
           </h2>
           <p className={`text-xs ${mutedClass}`}>
@@ -870,7 +870,7 @@ const TileCard = memo(function TileCard({
             aria-label={`Write email to ${tile.handle} in Gmail`}
             className="group/gmail min-w-0 flex-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cream)]/55"
           >
-            <span className="inline-flex items-center gap-1.5 font-vixa text-[1.7rem] font-normal leading-tight text-[var(--color-cream)] underline-offset-4 group-hover/gmail:underline">
+            <span className="inline-flex items-center gap-1.5 font-elsie text-[1.7rem] font-normal leading-tight text-[var(--color-cream)] underline-offset-4 group-hover/gmail:underline">
               {tile.title}
               <ArrowUpRight className="h-4 w-4 text-[var(--color-ashes)] transition-transform duration-200 group-hover/gmail:translate-x-0.5 group-hover/gmail:-translate-y-0.5 group-hover/gmail:text-[var(--color-cream)]" aria-hidden="true" />
             </span>
@@ -931,7 +931,7 @@ const TileCard = memo(function TileCard({
         </div>
 
         <div className="space-y-0.5">
-          <h2 className="font-venice text-[1.45rem] font-normal leading-tight text-[var(--color-cream)]">
+          <h2 className="font-italiana text-[1.45rem] font-normal leading-tight text-[var(--color-cream)]">
             {tile.title}
           </h2>
           <p className="text-xs leading-snug text-[var(--color-ashes)]">
@@ -962,7 +962,7 @@ const TileCard = memo(function TileCard({
           {/* Wide view header */}
           <div className="relative z-10 flex items-baseline justify-between gap-3 pb-3">
             <div className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-              <h2 className="font-vixa text-[1.52rem] font-normal leading-none tracking-tight text-[var(--color-cream)] sm:text-[1.64rem]">
+              <h2 className="font-elsie text-[1.52rem] font-normal leading-none tracking-tight text-[var(--color-cream)] sm:text-[1.64rem]">
                 {tile.title}
               </h2>
               <span className="font-mono-meta text-[10px] tracking-[0.12em] text-[var(--color-ashes)]/68">
@@ -1015,7 +1015,7 @@ const TileCard = memo(function TileCard({
         <div className="relative z-10 flex h-full flex-col gap-3 sm:flex-row sm:items-stretch sm:gap-3.5">
           <div className="flex shrink-0 items-baseline justify-between gap-3 sm:w-[98px] sm:flex-col sm:justify-between sm:py-0.5">
             <div>
-              <h2 className="font-vixa text-[1.44rem] font-normal leading-[1.02] tracking-tight text-[var(--color-cream)]">
+              <h2 className="font-elsie text-[1.44rem] font-normal leading-[1.02] tracking-tight text-[var(--color-cream)]">
                 {tile.title}
               </h2>
               <p className="font-mono-meta mt-1.5 text-[9.5px] tracking-[0.08em] text-[var(--color-ashes)]/65">
