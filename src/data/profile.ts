@@ -64,6 +64,8 @@ export interface ProfileConfig {
   footerNote: string;
 }
 
+const asset = (p: string) => `${import.meta.env?.BASE_URL ?? '/'}${p.replace(/^\//, '')}`;
+
 export const PROFILE: ProfileConfig = {
   wordmark: 'withered.',
   name: 'Anshu',
@@ -71,8 +73,8 @@ export const PROFILE: ProfileConfig = {
   location: 'Story Archive',
   bio: '“Every panel hides a script. Every script hides a truth. Dissect manga, manhua & web novels—only the reader who sees to the end survives.”',
   disciplines: ['Web Novels', 'Manhua & Manga', 'Storytelling'],
-  avatarUrl: '/assets/aistudio/pfp_ff0dfa8d.png',
-  avatarHoverUrl: '/assets/aistudio/orv-omniscient-reader_s-viewpoint_3262b1a6.gif',
+  avatarUrl: asset('/assets/aistudio/pfp_ff0dfa8d.png'),
+  avatarHoverUrl: asset('/assets/aistudio/orv-omniscient-reader_s-viewpoint_3262b1a6.gif'),
   avatarAlt: 'Moody studio portrait of Anshu resting his hand near his eye',
   contactEmail: 'official.arcinbox@gmail.com',
   gmailComposeUrl: 'https://mail.google.com/mail/?view=cm&fs=1&to=official.arcinbox@gmail.com',
@@ -107,11 +109,11 @@ export const BENTO_TILES: BentoTile[] = [
     kind: 'polaroid',
     title: 'The Conductor',
     subtitle: 'Tap to read & listen to the monologue.',
-    audioUrl: '/assets/aistudio/devil_wand_73f04777.mp3',
+    audioUrl: asset('/assets/aistudio/devil_wand_73f04777.mp3'),
     categories: ['vibe'],
     desktopSpan: 'md:col-span-1 md:row-span-2',
     mobileSpan: 'col-span-1 row-span-2',
-    image: '/assets/aistudio/image_2b7e0f87.png',
+    image: asset('/assets/aistudio/image_2b7e0f87.png'),
     caption: 'Dark symphony · Monologue',
     details: [
       'Look closely at the world below—it is not an epic, nor a tragedy. It is merely a dull, repetitive symphony played by hollow puppets trapped in their own ignorance. They weep over their cheap scripts and call it suffering; they claw at each other in the dark and call it survival.',
@@ -151,7 +153,7 @@ export const BENTO_TILES: BentoTile[] = [
     title: 'Vague Hope',
     handle: 'Spring Rain',
     subtitle: 'CD-01',
-    audioUrl: '/assets/aistudio/Vague_Hope_-_Spring_Rain_430f63e4.mp3',
+    audioUrl: asset('/assets/aistudio/Vague_Hope_-_Spring_Rain_430f63e4.mp3'),
     categories: ['vibe', 'watch'],
     desktopSpan: 'md:col-span-2 md:row-span-2',
     mobileSpan: 'col-span-2 row-span-2',
@@ -166,8 +168,8 @@ export const BENTO_TILES: BentoTile[] = [
     categories: ['social', 'vibe'],
     desktopSpan: 'md:col-span-2 md:row-span-2',
     mobileSpan: 'col-span-2 row-span-2',
-    image: '/assets/aistudio/image_3ba1fc5e.png',
-    secondaryImage: '/assets/aistudio/image_2c8d1da8.png',
+    image: asset('/assets/aistudio/image_3ba1fc5e.png'),
+    secondaryImage: asset('/assets/aistudio/image_2c8d1da8.png'),
   },
   {
     id: 'discord',
@@ -211,10 +213,10 @@ export const BENTO_TILES: BentoTile[] = [
     categories: ['vibe'],
     desktopSpan: 'md:col-span-1 md:row-span-2',
     mobileSpan: 'col-span-1 row-span-2',
-    image: '/assets/aistudio/image_8ae8d1e9.png',
+    image: asset('/assets/aistudio/image_8ae8d1e9.png'),
     objectPosition: 'center',
     caption: 'Plate 01 · Voice monologue',
-    audioUrl: '/assets/aistudio/lost_in_croud_edcf473b.mp3',
+    audioUrl: asset('/assets/aistudio/lost_in_croud_edcf473b.mp3'),
     details: [
       'They move through the gray like extras waiting for a cue that never comes. A world so dull it manufactures its own blindness—everyone talking, nobody listening, all of them terrified of the silence where the truth lives. I used to pity them. Now I just watch the doves pass through the haze while the puppets chase their shadows. When you see the script from above, the boring world stops being tragic and simply becomes a stage—and I am done pretending to be an actor.',
     ],
@@ -258,7 +260,7 @@ export const BENTO_TILES: BentoTile[] = [
         index: '01',
         label: 'Stay or leave | Mandarin',
         meta: 'Mandarin · English subtitle',
-        audioUrl: '/assets/aistudio/chinese_e8329e32.mp3',
+        audioUrl: asset('/assets/aistudio/chinese_e8329e32.mp3'),
         paragraphs: [
           "If you want to admire the snow, you can stay; if you want to step out into the streets and enjoy the grand festival with everyone else, then go outside. Don't neglect your own feelings because of their attitudes. If you frequently let yourself down like that, all you'll be left with in the end is regret. You'll keep wearing a mask to play someone else, and you won't be yourself anymore.",
         ],
@@ -268,7 +270,7 @@ export const BENTO_TILES: BentoTile[] = [
         index: '02',
         label: 'I will do it myself',
         meta: 'Reverend Insanity · Voice note',
-        audioUrl: '/assets/aistudio/BY_MYSELF_2a47afda.mp3',
+        audioUrl: asset('/assets/aistudio/BY_MYSELF_2a47afda.mp3'),
         paragraphs: [
           'Immortality! No matter if I have to bear loneliness, endure suffering, or walk through hell itself—as long as I can attain eternal life, I will do anything. This is my sole obsession, and nothing can waver it.',
           'The years are long, and the path is endless. In this world, only eternal life is worth pursuing. Everything else is just fleeting clouds.',
@@ -280,7 +282,7 @@ export const BENTO_TILES: BentoTile[] = [
         index: '03',
         label: 'My heart',
         meta: 'Reverend Insanity · Voice note',
-        audioUrl: '/assets/aistudio/MY_HEART_ce4af88b.mp3',
+        audioUrl: asset('/assets/aistudio/MY_HEART_ce4af88b.mp3'),
         paragraphs: [
           "Since ancient times, the righteous path has always talked about benevolence and morality, but aren't they just a bunch of hypocrites? The demonic path is straightforward and direct—do whatever you want without restraint. I am a demonic cultivator, why would I care about others' opinions?",
           'I am a demon, so I do things without scruples. If I want to kill, I kill. If I want to save, I save. Everything is decided by my own heart. Why do I need someone else to tell me what is right or wrong?',
@@ -291,7 +293,7 @@ export const BENTO_TILES: BentoTile[] = [
         index: '04',
         label: 'Refuse to die',
         meta: 'Reverend Insanity · Voice note',
-        audioUrl: '/assets/aistudio/REFUSE_TO_DIE_13e0d83a.mp3',
+        audioUrl: asset('/assets/aistudio/REFUSE_TO_DIE_13e0d83a.mp3'),
         paragraphs: [
           'I have lived for five hundred years, seen countless geniuses fall, countless sects rise and collapse. In the end, the ones who survive to the top are not the most talented—they are the ones who refuse to die.',
         ],
@@ -301,7 +303,7 @@ export const BENTO_TILES: BentoTile[] = [
         index: '05',
         label: 'Good and bad',
         meta: 'Reverend Insanity · Voice note',
-        audioUrl: '/assets/aistudio/GOOD___EVIL_52e11fe1.mp3',
+        audioUrl: asset('/assets/aistudio/GOOD___EVIL_52e11fe1.mp3'),
         paragraphs: [
           'What is good? What is evil? A person’s actions are determined by their benefits. When benefits align, they are good; when benefits conflict, they are evil. There is no absolute good or evil in this world.',
         ],
@@ -316,10 +318,10 @@ export const BENTO_TILES: BentoTile[] = [
     categories: ['vibe'],
     desktopSpan: 'md:col-span-1 md:row-span-1',
     mobileSpan: 'col-span-1 row-span-1',
-    image: '/assets/aistudio/image_c052556f.png',
+    image: asset('/assets/aistudio/image_c052556f.png'),
     objectPosition: 'top',
     caption: 'Plate 02 · Voice monologue',
-    audioUrl: '/assets/aistudio/reader_vision_b2e34012.mp3',
+    audioUrl: asset('/assets/aistudio/reader_vision_b2e34012.mp3'),
     details: [
       'Anyone can stare. Very few actually see.',
       'The world is loud, gray, and full of rehearsed faces—so I keep the mask on and my finger to my lips. Not to hide, but to filter. Let the blind mistake the smile for weakness and the silence for ignorance; they never notice the eye behind the glass measuring every intention before a word is spoken.',
