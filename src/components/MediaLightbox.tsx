@@ -29,27 +29,23 @@ export function MediaLightbox({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [audioError, setAudioError] = useState(false);
-  const [dragY, setDragY] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const sheetRef = useRef<HTMLDivElement | null>(null);
-  const touchStartYRef = useRef<number | null>(null);
-  const touchStartXRef = useRef<number>(0);
-  const touchStartTimeRef = useRef<number>(0);
-  const dragYRef = useRef<number>(0);
-  const isDragEngagedRef = useRef<boolean>(false);
   const closeTimerRef = useRef<number | null>(null);
+  const pushedHistoryRef = useRef<boolean>(false);
 
-  const closeWithAnimation = useCallback(() => {
+  const closeWithAnimation = useCallback((fromPopState = false) => {
     if (isClosing) return;
     setIsClosing(true);
-    setIsDragging(false);
+    if (pushedHistoryRef.current && !fromPopState) {
+      pushedHistoryRef.current = false;
+      window.history.back();
+    } else {
+      pushedHistoryRef.current = false;
+    }
     if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
     closeTimerRef.current = window.setTimeout(() => {
       setIsClosing(false);
-      setDragY(0);
-      dragYRef.current = 0;
       onClose();
     }, 220);
   }, [isClosing, onClose]);
@@ -63,9 +59,6 @@ export function MediaLightbox({
     setCurrentTime(0);
     setDuration(0);
     setAudioError(false);
-    setDragY(0);
-    dragYRef.current = 0;
-    setIsDragging(false);
     setIsClosing(false);
 
     if (tile?.entries && tile.entries.length > 0) {
@@ -98,14 +91,31 @@ export function MediaLightbox({
     if (!tile) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    // Support Android / browser Back gesture & Back button to dismiss the modal
+    if (!pushedHistoryRef.current) {
+      window.history.pushState({ modal: tile.id }, '');
+      pushedHistoryRef.current = true;
+    }
+
+    const handlePopState = () => {
+      if (pushedHistoryRef.current) {
+        pushedHistoryRef.current = false;
+        closeWithAnimation(true);
+      }
+    };
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         closeWithAnimation();
       }
     };
+
+    window.addEventListener('popstate', handlePopState);
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      window.removeEventListener('popstate', handlePopState);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [tile, closeWithAnimation]);
@@ -115,110 +125,6 @@ export function MediaLightbox({
       if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
     };
   }, []);
-
-  useEffect(() => {
-    const sheet = sheetRef.current;
-    if (!sheet || !tile) return;
-
-    const canStartDrag = (e: TouchEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return false;
-      // Never hijack taps on buttons, links, sliders, or horizontal tab scrollers
-      if (target.closest('button, a, input, [role="slider"], .no-scrollbar')) {
-        return false;
-      }
-      const sheetRect = sheet.getBoundingClientRect();
-      const touchY = e.touches[0].clientY;
-      const inTopHandleZone = touchY - sheetRect.top <= 76;
-      if (inTopHandleZone) return true;
-
-      // Outside top handle zone: only drag if NOT inside a scrollable region
-      let node: HTMLElement | null = target;
-      while (node && node !== sheet) {
-        const style = window.getComputedStyle(node);
-        if (
-          (style.overflowY === 'auto' || style.overflowY === 'scroll') &&
-          node.scrollHeight > node.clientHeight + 2
-        ) {
-          return false;
-        }
-        node = node.parentElement;
-      }
-      return true;
-    };
-
-    const onTouchStart = (e: TouchEvent) => {
-      if (e.touches.length !== 1 || !canStartDrag(e)) {
-        touchStartYRef.current = null;
-        isDragEngagedRef.current = false;
-        return;
-      }
-      touchStartYRef.current = e.touches[0].clientY;
-      touchStartXRef.current = e.touches[0].clientX;
-      touchStartTimeRef.current = performance.now();
-      dragYRef.current = 0;
-      isDragEngagedRef.current = false;
-    };
-
-    const onTouchMove = (e: TouchEvent) => {
-      if (touchStartYRef.current === null || e.touches.length !== 1) return;
-      const deltaY = e.touches[0].clientY - touchStartYRef.current;
-      const deltaX = Math.abs(e.touches[0].clientX - touchStartXRef.current);
-
-      if (!isDragEngagedRef.current) {
-        // Cancel if user is swiping horizontally or upward
-        if (deltaX > 10 || deltaY < -8) {
-          touchStartYRef.current = null;
-          return;
-        }
-        // Require a clear 14px downward pull before engaging sheet drag
-        if (deltaY > 14) {
-          isDragEngagedRef.current = true;
-          setIsDragging(true);
-        } else {
-          return;
-        }
-      }
-
-      if (deltaY > 0) {
-        e.preventDefault();
-        dragYRef.current = deltaY;
-        setDragY(deltaY);
-      }
-    };
-
-    const onTouchEnd = () => {
-      if (touchStartYRef.current === null) return;
-      const wasEngaged = isDragEngagedRef.current;
-      const finalDrag = dragYRef.current;
-      const elapsed = Math.max(1, performance.now() - touchStartTimeRef.current);
-      const velocity = finalDrag / elapsed;
-      touchStartYRef.current = null;
-      isDragEngagedRef.current = false;
-      setIsDragging(false);
-
-      if (!wasEngaged) return;
-
-      if (finalDrag > 65 || (finalDrag > 24 && velocity > 0.38)) {
-        closeWithAnimation();
-      } else {
-        dragYRef.current = 0;
-        setDragY(0);
-      }
-    };
-
-    sheet.addEventListener('touchstart', onTouchStart, { passive: true });
-    sheet.addEventListener('touchmove', onTouchMove, { passive: false });
-    sheet.addEventListener('touchend', onTouchEnd, { passive: true });
-    sheet.addEventListener('touchcancel', onTouchEnd, { passive: true });
-
-    return () => {
-      sheet.removeEventListener('touchstart', onTouchStart);
-      sheet.removeEventListener('touchmove', onTouchMove);
-      sheet.removeEventListener('touchend', onTouchEnd);
-      sheet.removeEventListener('touchcancel', onTouchEnd);
-    };
-  }, [tile, closeWithAnimation]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -286,30 +192,19 @@ export function MediaLightbox({
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-title"
-      onClick={closeWithAnimation}
+      onClick={() => closeWithAnimation()}
       style={{
-        opacity: isClosing
-          ? 0
-          : dragY > 0
-          ? Math.max(0.25, 1 - dragY / 360)
-          : 1,
-        transition: isDragging ? 'none' : 'opacity 220ms ease',
+        opacity: isClosing ? 0 : 1,
+        transition: 'opacity 220ms ease',
       }}
       className="fixed inset-0 z-50 flex items-end justify-center bg-[#12080C]/52 p-0 backdrop-blur-[6px] sm:items-center sm:p-6"
     >
       <div
-        ref={sheetRef}
         onClick={(e) => e.stopPropagation()}
         style={{
-          transform: isClosing
-            ? 'translate3d(0, 100%, 0)'
-            : dragY > 0
-            ? `translate3d(0, ${dragY}px, 0)`
-            : undefined,
-          transition: isDragging
-            ? 'none'
-            : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
-          animation: isDragging || dragY > 0 || isClosing ? 'none' : undefined,
+          transform: isClosing ? 'translate3d(0, 100%, 0)' : undefined,
+          transition: 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
+          animation: isClosing ? 'none' : undefined,
         }}
         className={`animate-sheet-in glass-modal overscroll-contain relative flex max-h-[91dvh] w-full flex-col overflow-hidden rounded-t-[28px] rounded-b-none border-b-0 sm:max-h-[88vh] sm:rounded-[28px] sm:border-b ${
           isArchive
@@ -332,7 +227,7 @@ export function MediaLightbox({
 
         <button
           type="button"
-          onClick={closeWithAnimation}
+          onClick={() => closeWithAnimation()}
           aria-label="Close preview"
           className="glass-pill absolute right-3.5 top-3.5 z-30 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[var(--color-cream)] transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cream)]/55 sm:right-4 sm:top-4 sm:h-9 sm:w-9"
         >
@@ -704,6 +599,18 @@ export function MediaLightbox({
             </div>
           </div>
         )}
+
+        {/* Mobile thumb-zone close bar — effortless one-handed dismiss */}
+        <div className="shrink-0 border-t border-[var(--color-cream)]/10 bg-[#140A0D]/45 px-4 py-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))] sm:hidden">
+          <button
+            type="button"
+            onClick={() => closeWithAnimation()}
+            className="glass-pill flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full text-xs font-medium tracking-[0.04em] text-[var(--color-cream)]/92 active:scale-[0.98]"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Close</span>
+          </button>
+        </div>
       </div>
     </div>
   );
