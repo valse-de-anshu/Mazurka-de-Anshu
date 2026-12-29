@@ -172,7 +172,7 @@ export default function App() {
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => setActiveCategory(option.id)}
-                      className={`relative z-10 inline-flex min-h-[38px] cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-full text-[12.5px] font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-amber)]/75 ${
+                      className={`font-dreaming relative z-10 inline-flex min-h-[38px] cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-full text-[13.5px] font-normal tracking-[0.03em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-amber)]/75 ${
                         isActive
                           ? 'text-[var(--color-cream)]'
                           : 'text-[var(--color-ashes)]/76'
