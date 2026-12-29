@@ -70,12 +70,12 @@
 }
 
 .font-elsie {
-  font-family: "Elsie", Georgia, serif;
-  letter-spacing: 0.005em;
+  font-family: var(--font-venice);
+  letter-spacing: 0.02em;
 }
 
 .font-italiana {
-  font-family: "Italiana", Georgia, serif;
+  font-family: var(--font-venice);
   letter-spacing: 0.025em;
 }
 
