@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play, Volume2, X } from 'lucide-react';
 import type { BentoTile } from '../data/profile';
 
@@ -31,9 +31,26 @@ export function MediaLightbox({
   const [audioError, setAudioError] = useState(false);
   const [dragY, setDragY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const sheetRef = useRef<HTMLDivElement | null>(null);
   const touchStartYRef = useRef<number | null>(null);
+  const touchStartTimeRef = useRef<number>(0);
+  const dragYRef = useRef<number>(0);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const closeWithAnimation = useCallback(() => {
+    if (isClosing) return;
+    setIsClosing(true);
+    setIsDragging(false);
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = window.setTimeout(() => {
+      setIsClosing(false);
+      setDragY(0);
+      dragYRef.current = 0;
+      onClose();
+    }, 220);
+  }, [isClosing, onClose]);
 
   const entries = tile?.entries ?? [];
   const isArchive = entries.length > 0;
@@ -45,7 +62,9 @@ export function MediaLightbox({
     setDuration(0);
     setAudioError(false);
     setDragY(0);
+    dragYRef.current = 0;
     setIsDragging(false);
+    setIsClosing(false);
 
     if (tile?.entries && tile.entries.length > 0) {
       const matched = initialEntryId
@@ -79,7 +98,7 @@ export function MediaLightbox({
     document.body.style.overflow = 'hidden';
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        onClose();
+        closeWithAnimation();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -87,7 +106,86 @@ export function MediaLightbox({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [tile, onClose]);
+  }, [tile, closeWithAnimation]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    const sheet = sheetRef.current;
+    if (!sheet || !tile) return;
+
+    const isAtScrollTop = (target: EventTarget | null) => {
+      let node = target as HTMLElement | null;
+      while (node && node !== sheet) {
+        const style = window.getComputedStyle(node);
+        if (
+          (style.overflowY === 'auto' || style.overflowY === 'scroll') &&
+          node.scrollTop > 2
+        ) {
+          return false;
+        }
+        node = node.parentElement;
+      }
+      return true;
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1 || !isAtScrollTop(e.target)) {
+        touchStartYRef.current = null;
+        return;
+      }
+      touchStartYRef.current = e.touches[0].clientY;
+      touchStartTimeRef.current = performance.now();
+      dragYRef.current = 0;
+      setIsDragging(true);
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (touchStartYRef.current === null || e.touches.length !== 1) return;
+      const delta = e.touches[0].clientY - touchStartYRef.current;
+      if (delta > 6) {
+        e.preventDefault();
+        dragYRef.current = delta;
+        setDragY(delta);
+      } else if (delta < -6 && dragYRef.current === 0) {
+        // User is scrolling up into content; hand gesture back to native scroll
+        touchStartYRef.current = null;
+        setIsDragging(false);
+      }
+    };
+
+    const onTouchEnd = () => {
+      if (touchStartYRef.current === null) return;
+      const finalDrag = dragYRef.current;
+      const elapsed = Math.max(1, performance.now() - touchStartTimeRef.current);
+      const velocity = finalDrag / elapsed;
+      touchStartYRef.current = null;
+      setIsDragging(false);
+
+      if (finalDrag > 55 || (finalDrag > 18 && velocity > 0.32)) {
+        closeWithAnimation();
+      } else {
+        dragYRef.current = 0;
+        setDragY(0);
+      }
+    };
+
+    sheet.addEventListener('touchstart', onTouchStart, { passive: true });
+    sheet.addEventListener('touchmove', onTouchMove, { passive: false });
+    sheet.addEventListener('touchend', onTouchEnd, { passive: true });
+    sheet.addEventListener('touchcancel', onTouchEnd, { passive: true });
+
+    return () => {
+      sheet.removeEventListener('touchstart', onTouchStart);
+      sheet.removeEventListener('touchmove', onTouchMove);
+      sheet.removeEventListener('touchend', onTouchEnd);
+      sheet.removeEventListener('touchcancel', onTouchEnd);
+    };
+  }, [tile, closeWithAnimation]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -155,46 +253,32 @@ export function MediaLightbox({
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-title"
-      onClick={onClose}
+      onClick={closeWithAnimation}
+      style={{
+        opacity: isClosing
+          ? 0
+          : dragY > 0
+          ? Math.max(0.25, 1 - dragY / 360)
+          : 1,
+        transition: isDragging ? 'none' : 'opacity 220ms ease',
+      }}
       className="fixed inset-0 z-50 flex items-end justify-center bg-[#12080C]/52 p-0 backdrop-blur-[6px] sm:items-center sm:p-6"
     >
       <div
         ref={sheetRef}
         onClick={(e) => e.stopPropagation()}
-        onTouchStart={(e) => {
-          if (e.touches.length !== 1) return;
-          const scrollable = sheetRef.current?.querySelector('[data-scroll-body="true"]');
-          if (scrollable && scrollable.scrollTop > 4) {
-            touchStartYRef.current = null;
-            return;
-          }
-          touchStartYRef.current = e.touches[0].clientY;
-          setIsDragging(true);
-        }}
-        onTouchMove={(e) => {
-          if (touchStartYRef.current === null || e.touches.length !== 1) return;
-          const delta = e.touches[0].clientY - touchStartYRef.current;
-          if (delta > 0) {
-            setDragY(delta);
-          }
-        }}
-        onTouchEnd={() => {
-          if (touchStartYRef.current === null) return;
-          setIsDragging(false);
-          touchStartYRef.current = null;
-          if (dragY > 85) {
-            setDragY(0);
-            onClose();
-          } else {
-            setDragY(0);
-          }
-        }}
         style={{
-          transform: dragY > 0 ? `translate3d(0, ${dragY}px, 0)` : undefined,
-          opacity: dragY > 0 ? Math.max(0.35, 1 - dragY / 320) : undefined,
-          transition: isDragging ? 'none' : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease',
+          transform: isClosing
+            ? 'translate3d(0, 100%, 0)'
+            : dragY > 0
+            ? `translate3d(0, ${dragY}px, 0)`
+            : undefined,
+          transition: isDragging
+            ? 'none'
+            : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1)',
+          animation: isDragging || dragY > 0 || isClosing ? 'none' : undefined,
         }}
-        className={`animate-sheet-in glass-modal relative flex max-h-[91dvh] w-full flex-col overflow-hidden rounded-t-[28px] rounded-b-none border-b-0 sm:max-h-[88vh] sm:rounded-[28px] sm:border-b ${
+        className={`animate-sheet-in glass-modal overscroll-contain relative flex max-h-[91dvh] w-full flex-col overflow-hidden rounded-t-[28px] rounded-b-none border-b-0 sm:max-h-[88vh] sm:rounded-[28px] sm:border-b ${
           isArchive
             ? 'max-w-[920px]'
             : hasImage
@@ -215,7 +299,7 @@ export function MediaLightbox({
 
         <button
           type="button"
-          onClick={onClose}
+          onClick={closeWithAnimation}
           aria-label="Close preview"
           className="glass-pill absolute right-3.5 top-3.5 z-30 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[var(--color-cream)] transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cream)]/55 sm:right-4 sm:top-4 sm:h-9 sm:w-9"
         >
