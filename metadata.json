@@ -1,0 +1,6 @@
+{
+  "name": "Nook — Personal Link Space",
+  "description": "A cozy, tactile bento link hub for YouTube, Instagram, Discord, and favorite corners across the web.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

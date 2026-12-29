@@ -1,0 +1,814 @@
+@import "tailwindcss";
+
+/*
+ * To serve Vixa-Regular and Venice La Corla to visitors who don't have them
+ * installed locally, place the converted .woff2/.otf/.ttf files in public/fonts/
+ * and uncomment the @font-face blocks below:
+ *
+ * @font-face {
+ *   font-family: "Vixa-Regular";
+ *   src: url("/fonts/Vixa-Regular.woff2") format("woff2"),
+ *        url("/fonts/Vixa-Regular.otf") format("opentype");
+ *   font-weight: 400;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ *
+ * @font-face {
+ *   font-family: "Venicelacorla";
+ *   src: url("/fonts/Venicelacorla.woff2") format("woff2"),
+ *        url("/fonts/Venicelacorla.otf") format("opentype");
+ *   font-weight: 400;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ */
+
+@theme {
+  --font-vixa: "Vixa-Regular", "Vixa", "Elsie", Georgia, serif;
+  --font-venice: "Venicelacorla", "Venice La Corla", "Italiana", Georgia, serif;
+  --font-display: "Vixa-Regular", "Vixa", "Elsie", Georgia, serif;
+  --font-quote: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Candlelit crimson, warm amber lantern, cream parchment & smoked slate palette */
+  --color-dusk: #1a1013;
+  --color-wine: #6c1d2b;
+  --color-wine-deep: #40121a;
+  --color-juniper: #263a40;
+  --color-amber: #c78b5e;
+  --color-cream: #f8f1e7;
+  --color-ashes: #d6cec4;
+  --color-line: rgba(248, 241, 231, 0.14);
+
+  /* Semantic tokens */
+  --color-canvas: #1a1013;
+  --color-paper: rgba(26, 17, 20, 0.52);
+  --color-ink: #f8f1e7;
+  --color-ink-muted: #d6cec4;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    overflow-x: clip;
+  }
+}
+
+.font-vixa {
+  font-family: var(--font-vixa);
+  letter-spacing: 0.005em;
+}
+
+.font-venice {
+  font-family: var(--font-venice);
+  letter-spacing: 0.025em;
+}
+
+.font-display {
+  font-family: var(--font-vixa);
+}
+
+.font-quote {
+  font-family: var(--font-quote);
+  letter-spacing: 0.008em;
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Single GPU-promoted static background container (pre-blurred JPEG — zero live blur cost) */
+.backdrop-stage {
+  transform: translate3d(0, 0, 0);
+  contain: strict;
+}
+
+/* Floating modern frosted glass navigation capsule (no dated full-width strip) */
+.nav-dock {
+  background: linear-gradient(
+    148deg,
+    rgba(30, 17, 22, 0.78) 0%,
+    rgba(19, 11, 15, 0.72) 100%
+  );
+  backdrop-filter: blur(18px) saturate(1.28);
+  -webkit-backdrop-filter: blur(18px) saturate(1.28);
+  border: 1px solid rgba(248, 241, 231, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 240, 0.24),
+    0 14px 36px -14px rgba(6, 2, 4, 0.78),
+    0 2px 10px -4px rgba(199, 139, 94, 0.14);
+}
+
+.nav-dock-pill {
+  background: linear-gradient(
+    145deg,
+    rgba(248, 241, 231, 0.18) 0%,
+    rgba(199, 139, 94, 0.14) 100%
+  );
+  border: 1px solid rgba(248, 224, 198, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 244, 0.28),
+    0 4px 14px -4px rgba(12, 4, 8, 0.5);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lightweight smoked velvet glass — balanced for crisp contrast over pre-blurred backdrop */
+.glass-smoke {
+  background: linear-gradient(
+    148deg,
+    rgba(32, 20, 23, 0.56) 0%,
+    rgba(22, 14, 17, 0.44) 100%
+  );
+  backdrop-filter: blur(6px) saturate(1.12);
+  -webkit-backdrop-filter: blur(6px) saturate(1.12);
+  border: 1px solid rgba(248, 241, 231, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 240, 0.16),
+    0 12px 28px -16px rgba(8, 3, 6, 0.66);
+}
+
+/* Mulled burgundy smoked glass for Discord & Pinterest */
+.glass-wine {
+  background: linear-gradient(
+    148deg,
+    rgba(116, 28, 42, 0.54) 0%,
+    rgba(58, 16, 24, 0.48) 100%
+  );
+  backdrop-filter: blur(6px) saturate(1.14);
+  -webkit-backdrop-filter: blur(6px) saturate(1.14);
+  border: 1px solid rgba(245, 208, 204, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 226, 0.22),
+    0 14px 30px -16px rgba(18, 4, 8, 0.72);
+}
+
+/* Cool smoked slate-teal glass counterweight for Vinyl & GitHub */
+.glass-juniper {
+  background: linear-gradient(
+    148deg,
+    rgba(34, 52, 58, 0.58) 0%,
+    rgba(19, 28, 32, 0.54) 100%
+  );
+  backdrop-filter: blur(6px) saturate(1.12);
+  -webkit-backdrop-filter: blur(6px) saturate(1.12);
+  border: 1px solid rgba(204, 226, 228, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 242, 242, 0.18),
+    0 14px 30px -16px rgba(6, 10, 14, 0.7);
+}
+
+/* Warm translucent parchment linen for Studio Note */
+.glass-linen {
+  background: linear-gradient(
+    145deg,
+    rgba(248, 240, 230, 0.88) 0%,
+    rgba(232, 220, 206, 0.82) 100%
+  );
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 250, 244, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 14px 28px -16px rgba(10, 4, 6, 0.56);
+}
+
+/* Interactive 3D perspective card motion + crisp native text rendering */
+.bento-card {
+  position: relative;
+  transform: none;
+  transform-origin: center center;
+  animation: bentoReveal 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-card:hover {
+  border-color: rgba(248, 241, 231, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 240, 0.24),
+    0 20px 42px -18px rgba(8, 3, 6, 0.72),
+    0 4px 16px -6px rgba(199, 139, 94, 0.18);
+}
+
+.bento-card[data-tilting="true"] {
+  transform: perspective(1150px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+  transition:
+    transform 75ms linear,
+    border-color 220ms ease,
+    box-shadow 260ms ease;
+}
+
+.bento-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 35%),
+    rgba(255, 224, 192, 0.14),
+    rgba(255, 206, 180, 0.03) 42%,
+    transparent 70%
+  );
+  transition: opacity 280ms ease;
+}
+
+.glass-linen.bento-card::after {
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 35%),
+    rgba(108, 29, 43, 0.09),
+    transparent 65%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-card:hover::after {
+    opacity: 1;
+  }
+}
+
+.glass-linen.bento-card:hover {
+  border-color: rgba(255, 252, 246, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 20px 38px -18px rgba(10, 4, 6, 0.62);
+}
+
+.bento-card:active {
+  transform: translateY(-1px);
+  transition-duration: 120ms;
+}
+
+/* Quiet frosted pill control (used for Share link & secondary card actions) */
+.glass-pill {
+  background: rgba(248, 241, 231, 0.09);
+  border: 1px solid rgba(248, 241, 231, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 244, 0.14);
+}
+
+.glass-pill:hover {
+  background: rgba(248, 241, 231, 0.17);
+  border-color: rgba(248, 241, 231, 0.32);
+}
+
+/* Premium spring-eased staggered entrance */
+@keyframes bentoReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.978);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-bento-in {
+  /* Entrance animation applied via .bento-card */
+}
+
+/* Gentle subtle float for profile portrait frame on desktop */
+@keyframes portraitFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-0.6deg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .portrait-float {
+    animation: portraitFloat 7.5s ease-in-out infinite;
+  }
+  .portrait-float:hover {
+    animation-play-state: paused;
+    transform: translateY(-2px) rotate(0deg);
+  }
+}
+
+/* Soft vinyl record rotation */
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-disc {
+  animation: vinylSpin 11s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl-disc[data-playing="true"] {
+  animation-play-state: running;
+}
+
+/* Vintage tabletop radio chassis accents — kept translucent so the blurred backdrop breathes through */
+.radio-chassis {
+  background: linear-gradient(
+    158deg,
+    rgba(38, 48, 52, 0.56) 0%,
+    rgba(24, 28, 31, 0.52) 55%,
+    rgba(19, 17, 20, 0.58) 100%
+  );
+  backdrop-filter: blur(6px) saturate(1.12);
+  -webkit-backdrop-filter: blur(6px) saturate(1.12);
+  border: 1px solid rgba(232, 218, 204, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 232, 0.22),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.34),
+    0 16px 32px -18px rgba(6, 3, 5, 0.72);
+}
+
+/* Machined brass bezel housing a single tactile turned-walnut wooden push button (no icon, no glow) */
+.wood-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  padding: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    145deg,
+    rgba(218, 184, 148, 0.26) 0%,
+    rgba(58, 38, 28, 0.54) 48%,
+    rgba(14, 9, 8, 0.92) 100%
+  );
+  border: 1px solid rgba(224, 194, 166, 0.24);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.9),
+    inset 0 -1px 1px rgba(255, 232, 204, 0.14),
+    0 6px 14px -8px rgba(0, 0, 0, 0.85);
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.wood-button:hover {
+  border-color: rgba(232, 202, 174, 0.36);
+}
+
+.wood-button[data-active="true"] {
+  border-color: rgba(206, 176, 148, 0.22);
+  box-shadow:
+    inset 0 3px 11px rgba(0, 0, 0, 0.96),
+    inset 0 -1px 1px rgba(255, 232, 204, 0.08),
+    0 4px 10px -8px rgba(0, 0, 0, 0.82);
+}
+
+.wood-button-cap {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  /* Organic carved dark walnut / roasted cedar grain + soft satin highlight */
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 224, 186, 0.28) 0%, rgba(255, 212, 168, 0.06) 36%, transparent 62%),
+    repeating-linear-gradient(
+      14deg,
+      rgba(56, 30, 18, 0.28) 0px,
+      rgba(56, 30, 18, 0.28) 1.5px,
+      rgba(154, 102, 66, 0.14) 1.5px,
+      rgba(154, 102, 66, 0.14) 3.2px,
+      rgba(82, 46, 28, 0.22) 3.2px,
+      rgba(82, 46, 28, 0.22) 5px
+    ),
+    linear-gradient(152deg, #986744 0%, #6d442c 44%, #462818 100%);
+  transform: translate3d(0, -3px, 0);
+  box-shadow:
+    0 4px 0 #2e180f,
+    0 5px 1px rgba(10, 5, 3, 0.92),
+    0 9px 14px -4px rgba(0, 0, 0, 0.72),
+    inset 0 1.5px 1px rgba(255, 232, 204, 0.36),
+    inset 0 -3px 6px rgba(28, 13, 8, 0.56);
+  transition:
+    transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 190ms ease;
+}
+
+/* Subtle lathe-turned concentric groove on top face of wooden cap */
+.wood-button-cap::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(40, 20, 12, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 188, 0.16),
+    0 1px 0 rgba(255, 224, 188, 0.12);
+  pointer-events: none;
+}
+
+.wood-button:hover .wood-button-cap {
+  filter: brightness(1.06);
+}
+
+.wood-button:active .wood-button-cap {
+  transform: translate3d(0, 1.5px, 0);
+  box-shadow:
+    0 0.5px 0 #24130b,
+    0 1px 4px rgba(0, 0, 0, 0.75),
+    inset 0 2.5px 6px rgba(16, 7, 4, 0.66),
+    inset 0 -1px 0 rgba(255, 220, 178, 0.12);
+}
+
+.wood-button[data-active="true"] .wood-button-cap {
+  transform: translate3d(0, 1px, 0);
+  filter: brightness(0.88);
+  box-shadow:
+    0 0.5px 0 #22110a,
+    0 2px 5px rgba(0, 0, 0, 0.72),
+    inset 0 3px 7px rgba(14, 6, 3, 0.64),
+    inset 0 -1px 0 rgba(255, 214, 168, 0.1);
+}
+
+@keyframes ledPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow:
+      0 0 6px rgba(235, 92, 72, 0.92),
+      0 0 14px rgba(199, 139, 94, 0.55);
+  }
+  48% {
+    opacity: 0.32;
+    box-shadow: 0 0 2px rgba(235, 92, 72, 0.25);
+  }
+}
+
+.radio-led {
+  background-color: #4f2a27;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.radio-led[data-playing="true"] {
+  background-color: #f0654c;
+  animation: ledPulse 1.35s ease-in-out infinite;
+}
+
+/* Sleek deep obsidian black optical CD surface with subtle satin anisotropic reflections */
+.optical-cd {
+  background:
+    conic-gradient(
+      from 18deg,
+      #0a090c 0deg,
+      #1b1a20 34deg,
+      #0f0e12 68deg,
+      #2a2830 98deg,
+      #121014 134deg,
+      #080709 178deg,
+      #242228 214deg,
+      #100f13 252deg,
+      #2d2829 286deg,
+      #131115 326deg,
+      #0a090c 360deg
+    );
+}
+
+.optical-cd-grooves {
+  background-image: repeating-radial-gradient(
+    circle at center,
+    rgba(255, 248, 240, 0.065) 0px,
+    rgba(255, 248, 240, 0.065) 0.7px,
+    rgba(0, 0, 0, 0.48) 0.7px,
+    rgba(0, 0, 0, 0.48) 2.2px
+  );
+  opacity: 0.9;
+}
+
+.optical-cd-sheen {
+  background:
+    conic-gradient(
+      from 38deg,
+      rgba(255, 240, 224, 0.22) 0deg,
+      rgba(255, 255, 255, 0.05) 22deg,
+      transparent 54deg,
+      transparent 168deg,
+      rgba(255, 232, 208, 0.16) 196deg,
+      rgba(255, 255, 255, 0.04) 224deg,
+      transparent 258deg,
+      transparent 338deg,
+      rgba(255, 240, 224, 0.22) 360deg
+    );
+}
+
+/* Smooth optical CD spin (sheen & spindle stay fixed outside rotating element) */
+.cd-disc {
+  animation: vinylSpin 9s linear infinite;
+  animation-play-state: paused;
+  transform: translateZ(0);
+}
+
+.cd-disc[data-playing="true"] {
+  animation-play-state: running;
+  will-change: transform;
+}
+
+/* Realistic turntable tonearm swing */
+.tonearm-assembly {
+  transform-box: view-box;
+  transform-origin: 184px 38px;
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tonearm-assembly[data-playing="false"] {
+  transform: rotate(0deg);
+}
+
+.tonearm-assembly[data-playing="true"] {
+  transform: rotate(28deg);
+}
+
+/* Ambient micro-particles drifting around the radio & featured cards */
+@keyframes floatParticle {
+  0% {
+    transform: translate3d(0, 6px, 0) scale(0.75);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 8px), -38px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.radio-ember,
+.card-spark {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 999px;
+  animation: floatParticle var(--dur, 4.6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.radio-ember {
+  background: radial-gradient(circle, rgba(255, 224, 174, 0.98) 0%, rgba(199, 139, 94, 0.45) 55%, transparent 100%);
+}
+
+.radio-chassis[data-playing="false"] .radio-ember {
+  opacity: 0.35;
+  animation-duration: 7.5s;
+}
+
+.card-spark {
+  background: radial-gradient(circle, rgba(255, 234, 204, 0.95) 0%, rgba(226, 168, 132, 0.35) 55%, transparent 100%);
+}
+
+/* Subtle amber VU equalizer bars inside vintage radio dial */
+@keyframes vuBounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.vu-bar {
+  transform-origin: bottom;
+  transform: scaleY(0.22);
+  transition: transform 240ms ease, opacity 240ms ease;
+  opacity: 0.36;
+}
+
+.vu-bar[data-playing="true"] {
+  opacity: 0.95;
+  animation: vuBounce var(--vu-dur, 0.72s) ease-in-out var(--vu-delay, 0s) infinite;
+}
+
+/* Subtle footer candle glow */
+@keyframes emberBlink {
+  0%, 100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.38;
+  }
+}
+
+.ember-dot {
+  animation: emberBlink 3.4s ease-in-out infinite;
+}
+
+/* Gentle steam curl for coffee card */
+@keyframes steamRise {
+  0% {
+    transform: translateY(2px);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translateY(2px);
+    opacity: 0.34;
+  }
+}
+
+.steam-line {
+  animation: steamRise 3.2s ease-in-out infinite;
+}
+
+/* Modal entrance (desktop center scale) & bottom-sheet entrance (mobile) */
+@keyframes modalIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sheetIn {
+  0% {
+    opacity: 0.7;
+    transform: translateY(34px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-sheet-in {
+  animation: sheetIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 640px) {
+  .animate-sheet-in {
+    animation: modalIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+/* Hide scrollbars cleanly on horizontal mobile chip rails */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* True translucent candlelit frosted glass for modal dialogs */
+.glass-modal {
+  background: linear-gradient(
+    148deg,
+    rgba(52, 26, 33, 0.62) 0%,
+    rgba(24, 15, 19, 0.56) 55%,
+    rgba(30, 18, 22, 0.64) 100%
+  );
+  backdrop-filter: blur(22px) saturate(1.28);
+  -webkit-backdrop-filter: blur(22px) saturate(1.28);
+  border: 1px solid rgba(248, 241, 231, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 236, 0.28),
+    inset 0 -1px 0 rgba(248, 241, 231, 0.08),
+    0 28px 70px -20px rgba(6, 2, 4, 0.78),
+    0 0 0 1px rgba(199, 139, 94, 0.08);
+}
+
+/* Subtle custom scrollbar inside modal */
+.modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(248, 241, 231, 0.2) transparent;
+}
+
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(248, 241, 231, 0.2);
+  border-radius: 999px;
+}
+
+/* Sleek custom range slider for monologue audio */
+.monologue-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.monologue-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 999px;
+  background: #f4d8be;
+  border: 1.5px solid #6c1d2b;
+  box-shadow: 0 0 8px rgba(199, 139, 94, 0.6);
+  transition: transform 140ms ease;
+}
+
+.monologue-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.monologue-range::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 999px;
+  background: #f4d8be;
+  border: 1.5px solid #6c1d2b;
+  box-shadow: 0 0 8px rgba(199, 139, 94, 0.6);
+}
+
+@media (max-width: 639px) {
+  .monologue-range {
+    height: 5px;
+  }
+  .monologue-range::-webkit-slider-thumb {
+    height: 17px;
+    width: 17px;
+  }
+  .monologue-range::-moz-range-thumb {
+    height: 17px;
+    width: 17px;
+  }
+}
+
+/* Toast notification */
+@keyframes toastIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toastIn 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-card,
+  .animate-bento-in,
+  .animate-modal-in,
+  .animate-sheet-in,
+  .animate-toast-in,
+  .portrait-float,
+  .steam-line,
+  .vinyl-disc,
+  .cd-disc,
+  .radio-led,
+  .ember-dot,
+  .radio-ember,
+  .card-spark,
+  .vu-bar {
+    animation: none !important;
+  }
+  .bento-card,
+  .wood-button,
+  .wood-button-cap,
+  .tonearm-assembly {
+    transition: none !important;
+  }
+  .bento-card:hover,
+  .bento-card[data-tilting="true"],
+  .bento-card:active {
+    transform: none !important;
+  }
+}
