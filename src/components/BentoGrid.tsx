@@ -317,7 +317,7 @@ const TileCard = memo(function TileCard({
         </div>
 
         <div className="mt-3.5 grid min-h-0 flex-1 grid-cols-2 gap-3">
-          <div className="relative overflow-hidden rounded-[18px] bg-[#ECEAE6] ring-1 ring-[var(--color-cream)]/16 transition-transform duration-300 ease-out group-hover:-rotate-[1.2deg]">
+          <div className="relative overflow-hidden rounded-[18px] bg-[#140D10] ring-1 ring-[var(--color-cream)]/16 transition-transform duration-300 ease-out group-hover:-rotate-[1.2deg]">
             {!primaryBroken && tile.image ? (
               <img
                 src={tile.image}

@@ -9,6 +9,7 @@ interface ProfileSidebarProps {
 
 export function ProfileSidebar({ profile }: ProfileSidebarProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const [pfpLoaded, setPfpLoaded] = useState(false);
   const [isGifToggled, setIsGifToggled] = useState(false);
 
   return (
@@ -35,7 +36,7 @@ export function ProfileSidebar({ profile }: ProfileSidebarProps) {
               className="absolute -top-2 left-1/2 z-20 h-3 w-9 -translate-x-1/2 rotate-[-3deg] rounded-[2px] border border-[var(--color-cream)]/20 bg-[var(--color-cream)]/24 shadow-sm lg:-top-2.5 lg:h-5 lg:w-14"
             />
             <div className="glass-smoke overflow-hidden rounded-[20px] p-1 transition-[border-color,box-shadow] duration-300 ease-out group-hover/pfp:border-[var(--color-amber)]/45 group-hover/pfp:shadow-[0_14px_30px_-14px_rgba(199,139,94,0.45)] sm:rounded-[22px] sm:p-1.5 lg:rounded-[26px] lg:p-2">
-              <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-[var(--color-wine-deep)] sm:rounded-[17px] lg:rounded-[19px]">
+              <div className="relative aspect-square w-full overflow-hidden rounded-[16px] bg-[#140D10] sm:rounded-[17px] lg:rounded-[19px]">
                 {imgFailed ? (
                   <div className="flex h-full w-full items-center justify-center font-elsie text-3xl text-[var(--color-cream)] lg:text-4xl">
                     {profile.name.slice(0, 1)}
@@ -46,9 +47,10 @@ export function ProfileSidebar({ profile }: ProfileSidebarProps) {
                       src={profile.avatarUrl}
                       alt={profile.avatarAlt}
                       referrerPolicy="no-referrer"
+                      onLoad={() => setPfpLoaded(true)}
                       onError={() => setImgFailed(true)}
                       className={`h-full w-full object-cover object-top transition-opacity duration-300 ease-out group-hover/pfp:opacity-0 ${
-                        isGifToggled ? 'opacity-0' : 'opacity-100'
+                        !pfpLoaded || isGifToggled ? 'opacity-0' : 'opacity-100'
                       }`}
                     />
                     <img

@@ -17,6 +17,7 @@ import { AmbientEmbers } from './components/AmbientEmbers';
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState<TileCategory>('all');
+  const [backdropLoaded, setBackdropLoaded] = useState(false);
   const [isPlayingVinyl, setIsPlayingVinyl] = useState(false);
   const [inspectedTile, setInspectedTile] = useState<BentoTile | null>(null);
   const [inspectedEntryId, setInspectedEntryId] = useState<string | null>(null);
@@ -108,17 +109,20 @@ export default function App() {
         }}
       />
 
-      {/* Static pre-blurred background image — zero live CSS filter blur */}
+      {/* Static pre-blurred background image — fades in cleanly once decoded over dark #0C090A */}
       <div
         aria-hidden="true"
-        className="backdrop-stage pointer-events-none fixed inset-x-0 top-0 -z-20 h-[100lvh] overflow-hidden bg-[#0C090A]"
+        className="backdrop-stage pointer-events-none fixed inset-0 -z-20 overflow-hidden bg-[#0C090A]"
       >
         <img
           src={velvetBackdrop}
           alt=""
           loading="eager"
           fetchPriority="high"
-          className="h-full w-full object-cover opacity-90"
+          onLoad={() => setBackdropLoaded(true)}
+          className={`h-full w-full object-cover transition-opacity duration-300 ease-out ${
+            backdropLoaded ? 'opacity-90' : 'opacity-0'
+          }`}
         />
         <div
           className="absolute inset-0"
