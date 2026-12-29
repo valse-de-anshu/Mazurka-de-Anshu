@@ -701,7 +701,17 @@ const TileCard = memo(function TileCard({
               {tile.title}
             </h2>
             {tile.audioUrl && (
-              <Volume2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E5C6AE] sm:mt-0" aria-hidden="true" />
+              <span
+                aria-label="Audio available"
+                className="mt-0.5 inline-flex h-6 shrink-0 items-center gap-1 rounded-full border border-[var(--color-amber)]/55 bg-[#1A1013]/85 px-2 text-[#F5D2B5] shadow-[0_0_12px_rgba(199,139,94,0.35)] sm:mt-0"
+              >
+                <span className="inline-flex h-3 items-end gap-[2px]" aria-hidden="true">
+                  <span className="eq-bar h-full w-[2px] rounded-full bg-[#F5D2B5]" />
+                  <span className="eq-bar eq-bar-2 h-full w-[2px] rounded-full bg-[#C78B5E]" />
+                  <span className="eq-bar eq-bar-3 h-full w-[2px] rounded-full bg-[#F5D2B5]" />
+                </span>
+                <Volume2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+              </span>
             )}
           </div>
           <p className="font-mono-meta mt-0.5 text-[10px] leading-snug text-[var(--color-ashes)] sm:text-[11px]">
@@ -763,8 +773,16 @@ const TileCard = memo(function TileCard({
           <span className="font-mono-meta text-[10px] uppercase tracking-[0.16em] text-[var(--color-cream)]/78">
             {isTall ? '01' : '02'}
           </span>
-          <span className="glass-pill inline-flex h-8 w-8 items-center justify-center rounded-full text-[#E5C6AE] transition-transform duration-200 group-hover:scale-105">
-            <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+          <span
+            aria-label="Audio available"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-amber)]/55 bg-[#1A1013]/85 px-2.5 text-[#F5D2B5] shadow-[0_0_14px_rgba(199,139,94,0.35)] transition-transform duration-200 group-hover:scale-105"
+          >
+            <span className="inline-flex h-3.5 items-end gap-[2px]" aria-hidden="true">
+              <span className="eq-bar h-full w-[2px] rounded-full bg-[#F5D2B5]" />
+              <span className="eq-bar eq-bar-2 h-full w-[2px] rounded-full bg-[#C78B5E]" />
+              <span className="eq-bar eq-bar-3 h-full w-[2px] rounded-full bg-[#F5D2B5]" />
+            </span>
+            <Volume2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </span>
         </div>
 

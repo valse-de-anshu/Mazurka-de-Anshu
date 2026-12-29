@@ -115,6 +115,30 @@
   font-family: "Velista", Georgia, serif;
 }
 
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 1.15s ease-in-out infinite;
+}
+
+.eq-bar-2 {
+  animation-delay: 0.2s;
+  animation-duration: 0.95s;
+}
+
+.eq-bar-3 {
+  animation-delay: 0.42s;
+  animation-duration: 1.25s;
+}
+
 .font-display {
   font-family: var(--font-vixa);
 }
