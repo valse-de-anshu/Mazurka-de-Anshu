@@ -41,7 +41,7 @@ export function TopBar({ activeCategory, onSelectCategory }: TopBarProps) {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => onSelectCategory(option.id)}
-                className={`relative z-10 inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-[13px] font-medium tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-amber)]/75 ${
+                className={`font-dreaming relative z-10 inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-[14px] font-normal tracking-[0.03em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-amber)]/75 ${
                   isActive
                     ? 'text-[var(--color-cream)]'
                     : 'text-[var(--color-ashes)]/72 hover:text-[var(--color-cream)]'
