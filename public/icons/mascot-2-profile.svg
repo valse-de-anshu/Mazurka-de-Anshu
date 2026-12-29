@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs><clipPath id="c2"><rect width="64" height="64" rx="15" /></clipPath></defs>
+  <g clip-path="url(#c2)">
+    <rect width="64" height="64" fill="#F4EBDE" />
+    <!-- Sharp side profile silhouette facing right -->
+    <path d="M-2 66V18C8 10 24 8 34 15C41 20 42 27 42 31L49 38C49 40 46 41 44 41L45 45C45 47 43 49 41 49L40 53C38 56 32 56 26 54V66H-2Z" fill="#141012" />
+    <!-- Crisp cream ear/cheek highlight -->
+    <path d="M23 32C28 32 31 35 31 40C31 45 27 48 22 47" stroke="#F4EBDE" stroke-width="2.6" stroke-linecap="round" />
+    <!-- One sharp sideways eye -->
+    <path d="M35 33H42" stroke="#F4EBDE" stroke-width="3" stroke-linecap="round" />
+    <!-- Small crimson accent star -->
+    <path d="M51 13L52.8 18.2L58 20L52.8 21.8L51 27L49.2 21.8L44 20L49.2 18.2L51 13Z" fill="#8E2436" />
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs><clipPath id="c1"><rect width="64" height="64" rx="15" /></clipPath></defs>
+  <g clip-path="url(#c1)">
+    <rect width="64" height="64" fill="#C85A60" />
+    <!-- Minimal hooded silhouette -->
+    <path d="M6 66C6 46 16 14 32 14C48 14 58 46 58 66H6Z" fill="#141012" />
+    <!-- Face opening -->
+    <path d="M19 42C19 30 24 25 32 25C40 25 45 30 45 42C45 52 39 58 32 58C25 58 19 52 19 42Z" fill="#F8F1E7" />
+    <!-- Bangs shadow -->
+    <path d="M19 35C23 30 28 29 32 33C36 29 41 30 45 35V25H19V35Z" fill="#141012" />
+    <!-- Calm half-lidded eyes -->
+    <path d="M22 42H29" stroke="#141012" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M35 42H42" stroke="#141012" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="25.5" cy="44" r="2.2" fill="#141012" />
+    <circle cx="38.5" cy="44" r="2.2" fill="#141012" />
+    <!-- Subtle mouth -->
+    <path d="M30 51H34" stroke="#141012" stroke-width="2.4" stroke-linecap="round" />
+  </g>
+</svg>
