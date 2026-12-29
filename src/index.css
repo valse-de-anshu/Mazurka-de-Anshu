@@ -1,28 +1,20 @@
 @import "tailwindcss";
 
-/*
- * To serve Vixa-Regular and Venice La Corla to visitors who don't have them
- * installed locally, place the converted .woff2/.otf/.ttf files in public/fonts/
- * and uncomment the @font-face blocks below:
- *
- * @font-face {
- *   font-family: "Vixa-Regular";
- *   src: url("/fonts/Vixa-Regular.woff2") format("woff2"),
- *        url("/fonts/Vixa-Regular.otf") format("opentype");
- *   font-weight: 400;
- *   font-style: normal;
- *   font-display: swap;
- * }
- *
- * @font-face {
- *   font-family: "Venicelacorla";
- *   src: url("/fonts/Venicelacorla.woff2") format("woff2"),
- *        url("/fonts/Venicelacorla.otf") format("opentype");
- *   font-weight: 400;
- *   font-style: normal;
- *   font-display: swap;
- * }
- */
+@font-face {
+  font-family: "Vixa-Regular";
+  src: url("/fonts/Vixa-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Venicelacorla";
+  src: url("/fonts/Venicelacorla.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 @theme {
   --font-vixa: "Vixa-Regular", "Vixa", "Elsie", Georgia, serif;
