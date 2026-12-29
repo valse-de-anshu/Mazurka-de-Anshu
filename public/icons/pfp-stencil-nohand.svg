@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="64" height="64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 8 96 96" width="64" height="64" fill="none">
   <defs>
     <clipPath id="clip-nohand-pro">
-      <rect width="128" height="128" rx="32" />
+      <rect x="16" y="8" width="96" height="96" rx="22" />
     </clipPath>
     <linearGradient id="bg-wine-pro" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#9A283C" />
