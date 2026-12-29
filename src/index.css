@@ -109,6 +109,14 @@
   font-family: "Heroeau Elegant", Georgia, serif;
 }
 
+.font-caochella {
+  font-family: "Caochella", Georgia, serif;
+}
+
+.font-velista {
+  font-family: "Velista", Georgia, serif;
+}
+
 .font-display {
   font-family: var(--font-vixa);
 }

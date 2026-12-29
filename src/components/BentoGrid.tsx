@@ -302,7 +302,7 @@ const TileCard = memo(function TileCard({
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-[var(--color-cream)]">
               <InstagramMark className="h-[18px] w-[18px] text-[#EBB8B0]" />
-              <h2 className="font-vixa text-[1.7rem] font-normal leading-none tracking-tight">
+              <h2 className="font-caochella text-[1.7rem] font-normal leading-none tracking-tight">
                 {tile.title}
               </h2>
             </div>
@@ -626,7 +626,7 @@ const TileCard = memo(function TileCard({
         {/* Refined control apron: proper track title & subtitle + single tactile walnut push button */}
         <div className="relative z-10 flex items-center justify-between gap-4 border-t border-[#E8D2C0]/14 pt-3.5">
           <div className="min-w-0">
-            <h2 className="font-vixa truncate text-[1.45rem] font-normal leading-[1.06] tracking-[0.015em] text-[#FAF2E8] sm:text-[1.58rem]">
+            <h2 className="font-velista truncate text-[1.45rem] font-normal leading-[1.06] tracking-[0.015em] text-[#FAF2E8] sm:text-[1.58rem]">
               {tile.title}
             </h2>
             {tile.handle && (
