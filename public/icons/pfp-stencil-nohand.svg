@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <clipPath id="clip-nohand">
+      <rect width="64" height="64" rx="16" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip-nohand)">
+    <rect width="64" height="64" fill="#8E2436" />
+    <!-- Coat & high collar -->
+    <path d="M2 64C5 51 14 46 24 44L32 50L40 44C50 46 59 51 62 64H2Z" fill="#160D10" />
+    <!-- Neck -->
+    <path d="M26 43H38V51L32 54L26 51V43Z" fill="#E5C6AE" />
+    <!-- Face -->
+    <path d="M18 29C18 17 24.5 11.5 33 11.5C41.5 11.5 47.5 18 47.5 29C47.5 39 42 46 33 47C24 46 18 39 18 29Z" fill="#F8F1E7" />
+    <!-- Ear -->
+    <path d="M47 30C49.5 30 50.8 32.8 49.8 36C49 38.2 47.4 39 46 38.2" fill="#E5C6AE" stroke="#160D10" stroke-width="1.6" stroke-linecap="round" />
+    <!-- Messy spiky/curly hair -->
+    <path d="M14 29C13 18 20 8.5 33 8C45 8 52 15.5 51.5 27.5C51.2 31.5 49.5 33.8 47.8 34.5C47.5 29 45.5 24 41.5 21.5L40 27.5L36.5 22.5L34 28.5L30.5 22L27.5 28L24 22.5L21.5 27.5C19.5 25 18.2 26 17.5 29.5C15.8 30 14.4 29.8 14 29Z" fill="#160D10" />
+    <!-- Brows & heavy-lidded eyes -->
+    <path d="M21 30.5C23.5 29.5 26 29.8 28 31" stroke="#160D10" stroke-width="2" stroke-linecap="round" />
+    <path d="M34 31C36.5 29.8 39.8 29.8 42.2 31" stroke="#160D10" stroke-width="2" stroke-linecap="round" />
+    <path d="M21.5 33.6C23.6 33 25.8 33.2 27.5 33.8" stroke="#160D10" stroke-width="1.9" stroke-linecap="round" />
+    <circle cx="24.6" cy="34.2" r="1.5" fill="#160D10" />
+    <path d="M34.2 33.8C36.5 33.1 39.2 33.2 41.5 34" stroke="#160D10" stroke-width="1.9" stroke-linecap="round" />
+    <circle cx="37.8" cy="34.4" r="1.5" fill="#160D10" />
+    <!-- Subtle nose -->
+    <path d="M30.5 33L29 39.5C28.8 40.3 29.8 40.8 31 40.5" stroke="#C78B5E" stroke-width="1.5" stroke-linecap="round" />
+    <!-- Calm stoic mouth -->
+    <path d="M28.5 43.2C30.5 43.8 33 43.8 35 43.1" stroke="#160D10" stroke-width="1.6" stroke-linecap="round" />
+  </g>
+</svg>
