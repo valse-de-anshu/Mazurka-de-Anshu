@@ -599,18 +599,6 @@ export function MediaLightbox({
             </div>
           </div>
         )}
-
-        {/* Mobile thumb-zone close bar — effortless one-handed dismiss */}
-        <div className="shrink-0 border-t border-[var(--color-cream)]/10 bg-[#140A0D]/45 px-4 py-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))] sm:hidden">
-          <button
-            type="button"
-            onClick={() => closeWithAnimation()}
-            className="glass-pill flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full text-xs font-medium tracking-[0.04em] text-[var(--color-cream)]/92 active:scale-[0.98]"
-          >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Close</span>
-          </button>
-        </div>
       </div>
     </div>
   );
