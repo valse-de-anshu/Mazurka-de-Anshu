@@ -147,7 +147,7 @@ export default function App() {
         <div className="min-w-0 flex-1">
           {/* Mobile sticky frosted capsule filter dock */}
           <div className="sticky top-3 z-30 mb-4 flex justify-center md:hidden">
-            <div className="nav-dock relative w-full max-w-[360px] rounded-full p-1">
+            <div className="nav-dock relative w-full max-w-[360px] rounded-full p-1 backdrop-blur-2xl backdrop-saturate-150">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-7 top-0 h-px bg-gradient-to-r from-transparent via-[var(--color-amber)]/55 to-transparent"

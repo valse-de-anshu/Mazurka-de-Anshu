@@ -163,14 +163,14 @@
 
 /* Floating modern frosted glass navigation capsule (no dated full-width strip) */
 .nav-dock {
+  isolation: isolate;
   background: linear-gradient(
     160deg,
-    rgba(255, 244, 236, 0.11) 0%,
-    rgba(38, 24, 30, 0.68) 45%,
-    rgba(24, 15, 19, 0.74) 100%
+    rgba(255, 244, 236, 0.10) 0%,
+    rgba(38, 24, 30, 0.72) 45%,
+    rgba(24, 15, 19, 0.78) 100%
   );
   backdrop-filter: blur(28px) saturate(1.8);
-  -webkit-backdrop-filter: blur(28px) saturate(1.8);
   border: 1px solid rgba(248, 241, 231, 0.24);
   box-shadow:
     inset 0 1px 1px rgba(255, 248, 240, 0.32),
@@ -182,11 +182,9 @@
 .nav-dock-pill {
   background: linear-gradient(
     145deg,
-    rgba(248, 241, 231, 0.26) 0%,
-    rgba(199, 139, 94, 0.20) 100%
+    rgba(248, 241, 231, 0.24) 0%,
+    rgba(199, 139, 94, 0.18) 100%
   );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(248, 228, 206, 0.38);
   box-shadow:
     inset 0 1px 0 rgba(255, 250, 244, 0.38),

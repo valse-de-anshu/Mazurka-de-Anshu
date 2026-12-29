@@ -13,7 +13,7 @@ export function TopBar({ activeCategory, onSelectCategory }: TopBarProps) {
 
   return (
     <header className="pointer-events-none sticky top-4 z-40 hidden justify-center px-6 md:flex">
-      <div className="nav-dock pointer-events-auto relative rounded-full p-1.5">
+      <div className="nav-dock pointer-events-auto relative rounded-full p-1.5 backdrop-blur-2xl backdrop-saturate-150">
         {/* Subtle top amber candlelight shimmer */}
         <span
           aria-hidden="true"
