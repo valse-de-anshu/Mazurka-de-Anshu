@@ -64,6 +64,8 @@ export interface ProfileConfig {
   footerNote: string;
 }
 
+import velvetBackdrop from '../assets/images/withered_velvet_backdrop_1798470282691.jpg';
+
 const asset = (p: string) => `${import.meta.env?.BASE_URL ?? '/'}${p.replace(/^\//, '')}`;
 
 export const PROFILE: ProfileConfig = {
@@ -102,7 +104,7 @@ export const BENTO_TILES: BentoTile[] = [
     categories: ['watch', 'social'],
     desktopSpan: 'md:col-span-2 md:row-span-2',
     mobileSpan: 'col-span-2 row-span-2',
-    image: asset('/src/assets/images/withered_velvet_backdrop_1798470282691.jpg'),
+    image: velvetBackdrop,
   },
   {
     id: 'polaroid',
