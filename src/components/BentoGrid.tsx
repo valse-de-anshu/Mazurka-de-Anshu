@@ -795,7 +795,7 @@ const TileCard = memo(function TileCard({
             className="h-2 w-2 shrink-0 rounded-full bg-[#6C1D2B] shadow-inner sm:h-2.5 sm:w-2.5"
           />
         </div>
-        <p className="font-italiana text-[1.02rem] font-normal leading-[1.34] text-[#1D1214] sm:text-[1.18rem] sm:leading-[1.28]">
+        <p className="font-italiana text-[1.02rem] font-semibold leading-[1.34] text-[#0E0709] sm:text-[1.18rem] sm:leading-[1.28]">
           “{tile.subtitle}”
         </p>
       </button>

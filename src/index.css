@@ -18,9 +18,7 @@
 
 @font-face {
   font-family: "Velista";
-  src: url("/fonts/VELISTA.woff2") format("woff2"),
-       url("/fonts/VELISTA.woff") format("woff"),
-       url("/fonts/VELISTA.otf") format("opentype");
+  src: url("/fonts/VELISTA.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -35,8 +33,8 @@
 }
 
 @font-face {
-  font-family: "Heroeau Elegant";
-  src: url("/fonts/HEROEAU ELEGANT DEMO.otf") format("opentype");
+  font-family: "Dreaming";
+  src: url("/fonts/Dreaming.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -105,8 +103,8 @@
   letter-spacing: 0.025em;
 }
 
-.font-heroeau {
-  font-family: "Heroeau Elegant", Georgia, serif;
+.font-dreaming {
+  font-family: "Dreaming", Georgia, serif;
 }
 
 .font-caochella {

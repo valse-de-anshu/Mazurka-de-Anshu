@@ -53,12 +53,12 @@ export function Footer({ profile, tiles }: FooterProps) {
           <div className="space-y-4 md:col-span-7">
             <a
               href="#top"
-              className="font-elsie inline-block text-[clamp(1.65rem,2.6vw,2.1rem)] font-normal leading-none tracking-[0.02em] text-[var(--color-cream)] transition-opacity duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cream)]/45 focus-visible:rounded"
+              className="font-dreaming inline-block text-[clamp(1.65rem,2.6vw,2.1rem)] font-normal leading-none tracking-[0.02em] text-[var(--color-cream)] transition-opacity duration-200 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cream)]/45 focus-visible:rounded"
             >
               {profile.wordmark}
             </a>
 
-            <p className="font-elsie max-w-[44ch] text-balance bg-gradient-to-b from-[var(--color-cream)]/82 via-[var(--color-cream)]/58 to-[var(--color-cream)]/32 bg-clip-text text-[clamp(1.15rem,1.9vw,1.48rem)] font-normal italic leading-[1.46] tracking-[0.01em] text-transparent">
+            <p className="font-dreaming max-w-[44ch] text-balance bg-gradient-to-b from-[var(--color-cream)]/82 via-[var(--color-cream)]/58 to-[var(--color-cream)]/32 bg-clip-text text-[clamp(1.15rem,1.9vw,1.48rem)] font-normal italic leading-[1.46] tracking-[0.01em] text-transparent">
               “The ink dries. The crowd moves on. Only the reader keeps the epilogue.”
             </p>
 
