@@ -95,11 +95,11 @@ export default function App() {
 
   return (
     <div id="top" className="relative min-h-screen isolate">
-      {/* Persistent audio element with preload="auto" */}
+      {/* Persistent audio element with preload="metadata" for fast initial page load */}
       <audio
         ref={audioRef}
         src={vinylTile?.audioUrl}
-        preload="auto"
+        preload="metadata"
         loop
         onPlay={() => setIsPlayingVinyl(true)}
         onPause={() => setIsPlayingVinyl(false)}
@@ -109,10 +109,10 @@ export default function App() {
         }}
       />
 
-      {/* Static pre-blurred background image — fades in cleanly once decoded over dark #0C090A */}
+      {/* Static pre-blurred background image — locked to 100lvh so mobile URL bar scroll never leaves a black gap */}
       <div
         aria-hidden="true"
-        className="backdrop-stage pointer-events-none fixed inset-0 -z-20 overflow-hidden bg-[#0C090A]"
+        className="backdrop-stage pointer-events-none fixed left-0 top-0 -z-20 h-[100lvh] min-h-screen w-screen overflow-hidden bg-[#0C090A]"
       >
         <img
           src={velvetBackdrop}

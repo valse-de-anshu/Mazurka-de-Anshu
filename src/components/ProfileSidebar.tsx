@@ -57,7 +57,7 @@ export function ProfileSidebar({ profile }: ProfileSidebarProps) {
                       src={profile.avatarHoverUrl}
                       alt=""
                       aria-hidden="true"
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                       className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ease-out group-hover/pfp:opacity-100 ${
                         isGifToggled ? 'opacity-100' : 'opacity-0'
