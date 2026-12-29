@@ -29,7 +29,11 @@ export function MediaLightbox({
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [audioError, setAudioError] = useState(false);
+  const [dragY, setDragY] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const sheetRef = useRef<HTMLDivElement | null>(null);
+  const touchStartYRef = useRef<number | null>(null);
 
   const entries = tile?.entries ?? [];
   const isArchive = entries.length > 0;
@@ -40,6 +44,8 @@ export function MediaLightbox({
     setCurrentTime(0);
     setDuration(0);
     setAudioError(false);
+    setDragY(0);
+    setIsDragging(false);
 
     if (tile?.entries && tile.entries.length > 0) {
       const matched = initialEntryId
@@ -50,6 +56,22 @@ export function MediaLightbox({
       setSelectedEntryId(null);
     }
   }, [tile?.id, initialEntryId]);
+
+  useEffect(() => {
+    if (!tile) return;
+    const audio = audioRef.current;
+    if (!audio) return;
+    // Autoplay audio when opening a quote/monologue or switching Creative Desk passages
+    const timer = window.setTimeout(() => {
+      onPauseRadio?.();
+      audio.play().catch(() => {
+        setIsPlaying(false);
+      });
+    }, 60);
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [tile?.id, selectedEntryId]);
 
   useEffect(() => {
     if (!tile) return;
@@ -137,7 +159,41 @@ export function MediaLightbox({
       className="fixed inset-0 z-50 flex items-end justify-center bg-[#12080C]/52 p-0 backdrop-blur-[6px] sm:items-center sm:p-6"
     >
       <div
+        ref={sheetRef}
         onClick={(e) => e.stopPropagation()}
+        onTouchStart={(e) => {
+          if (e.touches.length !== 1) return;
+          const scrollable = sheetRef.current?.querySelector('[data-scroll-body="true"]');
+          if (scrollable && scrollable.scrollTop > 4) {
+            touchStartYRef.current = null;
+            return;
+          }
+          touchStartYRef.current = e.touches[0].clientY;
+          setIsDragging(true);
+        }}
+        onTouchMove={(e) => {
+          if (touchStartYRef.current === null || e.touches.length !== 1) return;
+          const delta = e.touches[0].clientY - touchStartYRef.current;
+          if (delta > 0) {
+            setDragY(delta);
+          }
+        }}
+        onTouchEnd={() => {
+          if (touchStartYRef.current === null) return;
+          setIsDragging(false);
+          touchStartYRef.current = null;
+          if (dragY > 85) {
+            setDragY(0);
+            onClose();
+          } else {
+            setDragY(0);
+          }
+        }}
+        style={{
+          transform: dragY > 0 ? `translate3d(0, ${dragY}px, 0)` : undefined,
+          opacity: dragY > 0 ? Math.max(0.35, 1 - dragY / 320) : undefined,
+          transition: isDragging ? 'none' : 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease',
+        }}
         className={`animate-sheet-in glass-modal relative flex max-h-[91dvh] w-full flex-col overflow-hidden rounded-t-[28px] rounded-b-none border-b-0 sm:max-h-[88vh] sm:rounded-[28px] sm:border-b ${
           isArchive
             ? 'max-w-[920px]'

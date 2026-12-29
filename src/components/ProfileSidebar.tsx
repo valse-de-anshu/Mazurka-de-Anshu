@@ -9,13 +9,27 @@ interface ProfileSidebarProps {
 
 export function ProfileSidebar({ profile }: ProfileSidebarProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const [isGifToggled, setIsGifToggled] = useState(false);
 
   return (
     <aside className="w-full lg:sticky lg:top-24 lg:w-[320px] lg:shrink-0 lg:self-start">
       <div className="flex flex-col items-start animate-bento-in" style={{ animationDelay: '40ms' }}>
         <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-0">
-          {/* Frosted glass portrait mat — crossfades to animated GIF on hover */}
-          <div className="portrait-float group/pfp relative w-[72px] shrink-0 sm:w-24 lg:mb-6 lg:w-44">
+          {/* Frosted glass portrait mat — crossfades to animated GIF on hover or tap */}
+          <div
+            role="button"
+            tabIndex={0}
+            aria-pressed={isGifToggled}
+            aria-label="Toggle animated portrait"
+            onClick={() => setIsGifToggled((prev) => !prev)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setIsGifToggled((prev) => !prev);
+              }
+            }}
+            className="portrait-float group/pfp relative w-[72px] shrink-0 cursor-pointer select-none sm:w-24 lg:mb-6 lg:w-44"
+          >
             <div
               aria-hidden="true"
               className="absolute -top-2 left-1/2 z-20 h-3 w-9 -translate-x-1/2 rotate-[-3deg] rounded-[2px] border border-[var(--color-cream)]/20 bg-[var(--color-cream)]/24 shadow-sm lg:-top-2.5 lg:h-5 lg:w-14"
@@ -33,7 +47,9 @@ export function ProfileSidebar({ profile }: ProfileSidebarProps) {
                       alt={profile.avatarAlt}
                       referrerPolicy="no-referrer"
                       onError={() => setImgFailed(true)}
-                      className="h-full w-full object-cover object-top transition-opacity duration-300 ease-out group-hover/pfp:opacity-0"
+                      className={`h-full w-full object-cover object-top transition-opacity duration-300 ease-out group-hover/pfp:opacity-0 ${
+                        isGifToggled ? 'opacity-0' : 'opacity-100'
+                      }`}
                     />
                     <img
                       src={profile.avatarHoverUrl}
@@ -41,7 +57,9 @@ export function ProfileSidebar({ profile }: ProfileSidebarProps) {
                       aria-hidden="true"
                       loading="eager"
                       decoding="async"
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-300 ease-out group-hover/pfp:opacity-100"
+                      className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ease-out group-hover/pfp:opacity-100 ${
+                        isGifToggled ? 'opacity-100' : 'opacity-0'
+                      }`}
                     />
                   </>
                 )}

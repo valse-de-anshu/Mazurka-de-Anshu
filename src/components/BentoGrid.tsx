@@ -960,7 +960,8 @@ const TileCard = memo(function TileCard({
 
   return (
     <article
-      className={`bento-card animate-bento-in glass-smoke group relative flex min-h-[154px] flex-col justify-between overflow-hidden rounded-[24px] p-4 sm:rounded-[26px] sm:p-5 ${spanClasses}`}
+      onClick={() => onInspectTile(tile, deskEntries[0]?.id)}
+      className={`bento-card animate-bento-in glass-smoke group relative flex min-h-[154px] cursor-pointer flex-col justify-between overflow-hidden rounded-[24px] p-4 sm:rounded-[26px] sm:p-5 ${spanClasses}`}
       style={delayStyle}
     >
       {/* Subtle top amber candlelight hairline */}
@@ -998,7 +999,10 @@ const TileCard = memo(function TileCard({
               <button
                 key={entry.id}
                 type="button"
-                onClick={() => onInspectTile(tile, entry.id)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onInspectTile(tile, entry.id);
+                }}
                 className={`group/row flex min-h-[44px] min-w-0 cursor-pointer flex-col justify-start gap-2 py-2.5 text-left transition-colors duration-150 hover:text-[var(--color-cream)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-amber)]/70 focus-visible:rounded md:min-h-[82px] md:py-3.5 md:pb-1 ${
                   idx === 0 ? 'md:pr-4' : idx === deskEntries.length - 1 ? 'md:pl-4' : 'md:px-4'
                 }`}
@@ -1053,7 +1057,10 @@ const TileCard = memo(function TileCard({
               <li key={entry.id}>
                 <button
                   type="button"
-                  onClick={() => onInspectTile(tile, entry.id)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onInspectTile(tile, entry.id);
+                  }}
                   className="group/row flex min-h-[40px] w-full cursor-pointer items-center justify-between gap-1.5 py-1.5 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-amber)]/70 focus-visible:rounded sm:min-h-[26px] sm:py-[4px]"
                 >
                   <span className="flex min-w-0 items-baseline gap-2">

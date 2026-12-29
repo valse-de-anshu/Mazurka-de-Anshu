@@ -111,12 +111,13 @@ export default function App() {
       {/* Static pre-blurred background image — zero live CSS filter blur */}
       <div
         aria-hidden="true"
-        className="backdrop-stage pointer-events-none fixed inset-0 -z-20 overflow-hidden bg-[#1A1013]"
+        className="backdrop-stage pointer-events-none fixed inset-x-0 top-0 -z-20 h-[100lvh] overflow-hidden bg-[#0C090A]"
       >
         <img
           src={velvetBackdrop}
           alt=""
-          decoding="async"
+          loading="eager"
+          fetchPriority="high"
           className="h-full w-full object-cover opacity-90"
         />
         <div

@@ -95,11 +95,16 @@ export function AmbientEmbers() {
       });
     };
 
-    const resize = () => {
-      // Soft radial glow bokeh looks identical at 1x CSS pixels while cutting GPU fill-rate by >55%
+    const resize = (force = false) => {
+      const nextW = window.innerWidth;
+      const nextH = Math.max(window.innerHeight, window.screen?.height ?? window.innerHeight);
+      // Ignore height-only resizes caused by mobile browser address bar showing/hiding on scroll
+      if (!force && Math.abs(nextW - width) < 2 && nextH <= height) {
+        return;
+      }
       const dpr = 1;
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = nextW;
+      height = nextH;
       canvas.width = width;
       canvas.height = height;
       canvas.style.width = `${width}px`;
@@ -111,10 +116,10 @@ export function AmbientEmbers() {
     let resizeTimer = 0;
     const handleResize = () => {
       if (resizeTimer) window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(resize, 120);
+      resizeTimer = window.setTimeout(() => resize(false), 180);
     };
 
-    resize();
+    resize(true);
 
     const tick = (now: number) => {
       if (isHidden) {
@@ -183,8 +188,8 @@ export function AmbientEmbers() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 opacity-95"
-      style={{ contain: 'strict', transform: 'translateZ(0)' }}
+      className="pointer-events-none fixed left-0 top-0 z-0 opacity-95"
+      style={{ contain: 'strict', transform: 'translate3d(0, 0, 0)' }}
     />
   );
 }
