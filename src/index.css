@@ -117,26 +117,28 @@
 
 @keyframes eq-bar {
   0%, 100% {
-    transform: scaleY(0.32);
+    transform: scaleY(0.28);
+    opacity: 0.55;
   }
   50% {
     transform: scaleY(1);
+    opacity: 1;
   }
 }
 
 .eq-bar {
-  transform-origin: bottom;
-  animation: eq-bar 1.15s ease-in-out infinite;
+  transform-origin: center;
+  animation: eq-bar 1.8s ease-in-out infinite;
 }
 
 .eq-bar-2 {
-  animation-delay: 0.2s;
-  animation-duration: 0.95s;
+  animation-delay: 0.35s;
+  animation-duration: 1.5s;
 }
 
 .eq-bar-3 {
-  animation-delay: 0.42s;
-  animation-duration: 1.25s;
+  animation-delay: 0.7s;
+  animation-duration: 2.05s;
 }
 
 .font-display {
