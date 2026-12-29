@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" fill="none">
+  <defs>
+    <radialGradient id="velvet-bg-2" cx="50%" cy="40%" r="80%">
+      <stop offset="0%" stop-color="#181216" />
+      <stop offset="100%" stop-color="#0B090C" />
+    </radialGradient>
+    <linearGradient id="ornate-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="80%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="260" rx="16" fill="url(#velvet-bg-2)" />
+  <text x="600" y="144" text-anchor="middle" fill="#FFFFFF" font-family="'Cormorant Garamond', 'Italiana', Georgia, serif" font-size="86" font-weight="400" letter-spacing="2">Mazurka-de-Anshu</text>
+  <!-- Ornate flourished divider in pure white -->
+  <path d="M220 190C360 190 540 190 582 190C592 190 597 183 600 174C603 183 608 190 618 190C660 190 840 190 980 190" stroke="url(#ornate-fade)" stroke-width="2" stroke-linecap="round" />
+  <path d="M280 195C420 195 545 195 582 195C591 195 596 202 600 212C604 202 609 195 618 195C655 195 780 195 920 195" stroke="url(#ornate-fade)" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M600 178L603.2 188.8L614 192L603.2 195.2L600 206L596.8 195.2L586 192L596.8 188.8Z" fill="#FFFFFF" />
+</svg>
