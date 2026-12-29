@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="public/assets/banner-mazurka.svg" alt="Mazurka de Anshu Banner" width="100%" />
+<img src="public/assets/banner.png" alt="Mazurka de Anshu Banner" width="100%" />
 
 <br/>
 
-<img src="public/assets/banner-mazurka-ornate.svg" alt="Mazurka-de-Anshu" width="680" />
+<img src="public/assets/Mazurka-de-Anshu.png" alt="Mazurka-de-Anshu" width="680" />
 
 ### *“Every panel hides a script. Every script hides a truth. Dissect manga, manhua & web novels—only the reader who sees to the end survives.”*
 
