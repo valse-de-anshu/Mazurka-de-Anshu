@@ -102,7 +102,7 @@ export const BENTO_TILES: BentoTile[] = [
     categories: ['watch', 'social'],
     desktopSpan: 'md:col-span-2 md:row-span-2',
     mobileSpan: 'col-span-2 row-span-2',
-    image: '/src/assets/images/withered_velvet_backdrop_1798470282691.jpg',
+    image: asset('/src/assets/images/withered_velvet_backdrop_1798470282691.jpg'),
   },
   {
     id: 'polaroid',
